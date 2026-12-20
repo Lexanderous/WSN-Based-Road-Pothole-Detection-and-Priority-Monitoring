@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["ml/work"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+# Report/slide text lives in long string literals; short lambdas and loop names are intentional.
+ignore = ["E501", "E731", "E741"]

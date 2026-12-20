@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+obj_*/
+*.sky
+*.a
+contiki-*.map
+Makefile.target
+symbols.c
+symbols.h
+COOJA.log
+~$*
+
+# ML working data (dataset, training runs)
+ml/work/
+runs/
+*.cache
+
+# Tooling / OS
+.ruff_cache/
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

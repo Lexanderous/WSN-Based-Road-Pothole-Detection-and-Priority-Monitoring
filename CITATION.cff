@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "WSN-Based Road Pothole Detection and Priority Monitoring"
+type: software
+version: 1.0.0
+date-released: 2026-11-10
+license: MIT
+repository-code: "https://github.com/Lexanderous/wsn-pothole-detection-cooja"
+abstract: >-
+  A Contiki 3.0 / Cooja wireless sensor network in which vehicles report road damage
+  through a redundant RPL roadside network to a sink, combined with YOLOv8 image
+  detection to rank potholes for repair.
+authors:
+  - family-names: Gupta
+    given-names: Harsh
+    affiliation: "SRM Institute of Science and Technology, Chennai"
+  - family-names: Bhattacharya
+    given-names: Debabrata
+    affiliation: "SRM Institute of Science and Technology, Chennai"
+keywords:
+  - wireless sensor networks
+  - Contiki
+  - Cooja
+  - RPL
+  - pothole detection
+  - YOLOv8

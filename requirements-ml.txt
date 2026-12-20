@@ -1,0 +1,5 @@
+# YOLOv8 training, evaluation and priority ranking
+ultralytics>=8.0
+huggingface_hub>=0.20
+opencv-python>=4.8
+pandas>=2.0

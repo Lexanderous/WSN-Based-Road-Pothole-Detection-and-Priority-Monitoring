@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+
+  reproduce-results:
+    name: Reproduce results from raw logs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python analysis/analyze.py
+      - name: Results tables must match the committed ones
+        run: git diff --exit-code results/summary.csv results/per_run_metrics.csv
+
+  firmware:
+    name: Build firmware (Contiki 3.0, Tmote Sky)
+    runs-on: ubuntu-latest
+    container: ubuntu:20.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install msp430 toolchain
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq build-essential gcc-msp430 binutils-msp430 msp430-libc msp430mcu git
+      - name: Fetch Contiki 3.0
+        run: |
+          git clone -q --depth 1 --branch 3.0 https://github.com/contiki-os/contiki.git "$HOME/contiki"
+      - name: Build sink, gateway and vehicle
+        run: |
+          DST="$HOME/contiki/examples/pothole-wsn"
+          mkdir -p "$DST/vehicle"
+          cp firmware/Makefile firmware/*.c firmware/*.h "$DST"/
+          cp firmware/vehicle/* "$DST"/vehicle/
+          make -C "$DST" TARGET=sky sink.sky gateway.sky
+          make -C "$DST/vehicle" TARGET=sky vehicle.sky
+          msp430-size "$DST"/*.sky "$DST"/vehicle/*.sky
